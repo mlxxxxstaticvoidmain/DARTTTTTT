@@ -1,0 +1,88 @@
+import 'dart:io';
+
+void main() {
+  print("ПЕРВЫЙ НОМЕРРРРРРР!!!!!!!");
+  print(formatName("Максим", "Кладовщиков", "Алексеевич"));
+  print(formatName("Алексей", "Молоканов"));
+  print(formatName("Елена", "Петрова", ""));
+  print(formatName("Дмитрий", "Сидоров", null));
+  print("\nВТОРОЙ НОМЕРРР!!!!!");
+  print(calculate(5, 7, "+"));
+  print(calculate(5, 7, "-"));
+  print(calculate(5, 7, "*"));
+  print(calculate(5, 0, "/"));
+  print(calculate(5, 7, "/"));
+  print("\nТРЕТИЙ НОМЕРОКККК!!");
+  List<int> numbers = [-5, 10, -3, 8, 0, -1, 7, 0];
+  List<int> result = countSigns(numbers);
+  print(result);
+  print("\nЧЕТВЕРТЫЙ НОМЕРОК!!!");
+  List<int> numbers2 = [1, 2, 3, 4, 5];
+  List<int> doubled = transFormList(numbers2, (int x) => x * 2);
+  print('Удвоенный список: $doubled');
+  print("\nПЯТЫЙ НОМЕР");
+  print(sumDigits(524));
+}
+
+String formatName(String name, String surname, [String? lastName]) {
+  if (lastName != null && lastName.isNotEmpty) {
+    return "$name $surname $lastName";
+  } else {
+    return "$surname $name";
+  }
+}
+
+num? calculate(int a, int b, String operation) {
+  switch (operation) {
+    case "+":
+      return (a + b);
+    case "-":
+      return (a - b);
+    case "*":
+      return (a * b);
+    case "/":
+      if (b == 0) {
+        return null;
+      } else {
+        return (a / b);
+      }
+    default:
+  }
+}
+
+List<int> countSigns(List<int> rndmList) {
+  int positive = 0;
+  int negative = 0;
+  int zero = 0;
+
+  for (int i = 0; i < rndmList.length; i++) {
+    if (rndmList[i] > 0) {
+      positive++;
+    } else if (rndmList[i] < 0) {
+      negative++;
+    } else {
+      zero++;
+    }
+  }
+
+  return [positive, negative, zero];
+}
+
+List<int> transFormList(List<int> spisokChisel, Function function) {
+  List<int> result = [];
+  for (int i = 0; i < spisokChisel.length; i++) {
+    result.add(function(spisokChisel[i]));
+  }
+  return result;
+}
+
+int sumDigits(int number) {
+  int sum = 0;
+  String numberStr = number.abs().toString();
+
+  for (int i = 0; i < numberStr.length; i++) {
+    sum += int.parse(numberStr[i]);
+  }
+
+  return sum;
+}
